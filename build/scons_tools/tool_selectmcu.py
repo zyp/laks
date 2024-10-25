@@ -42,7 +42,7 @@ def SelectMCU(env, mcu, variant_dir = None, patch = None):
 		RANLIB = '${TOOLCHAIN}ranlib',
 		
 		CCFLAGS   = Split('-O2 -Wall -ggdb -ffunction-sections -fdata-sections'),
-		CXXFLAGS  = Split('-std=c++20 -fno-exceptions -fno-rtti -fcoroutines -Wno-volatile'),
+		CXXFLAGS  = Split('-std=c++23 -fno-exceptions -fno-rtti -fcoroutines -Wno-volatile'),
 		ASFLAGS   = Split('-c -x assembler-with-cpp'),
 		LINKFLAGS = Split('-Wall -nostartfiles -Wl,-T${LINK_SCRIPT} -Wl,--gc-sections'),
 		

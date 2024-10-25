@@ -1,9 +1,25 @@
 #pragma once
 
 #include <coroutine>
+#include <expected>
+
+template <typename T, typename E = void>
+class promise_return {
+    private:
+        std::expected<T, E> val;
+
+    public:
+        void return_value(std::expected<T, E> v) {
+            val = v;
+        }
+
+        std::expected<T, E> value() {
+            return val;
+        }
+};
 
 template <typename T>
-class promise_return {
+class promise_return<T, void> {
     private:
         T val;
 
@@ -18,7 +34,7 @@ class promise_return {
 };
 
 template <>
-class promise_return<void> {
+class promise_return<void, void> {
     public:
         void return_void() {}
         void value() {}
@@ -31,10 +47,10 @@ class promise_return<void> {
 /// Manages coroutine state.
 /// Awaiting an empty object or destroying the coroutine state while it's being awaited results in undefined behavior.
 ///
-template <typename T = void, typename initial_awaitable = std::suspend_always>
+template <typename T = void, typename E = void, typename initial_awaitable = std::suspend_always>
 class async {
     public:
-        class promise_type : public promise_return<T> {
+        class promise_type : public promise_return<T, E> {
             public:
                 using handle_type = std::coroutine_handle<promise_type>;
 
